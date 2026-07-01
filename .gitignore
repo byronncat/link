@@ -3,6 +3,9 @@ logs
 *.log
 npm-debug.log*
 pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
 
 # node-modules
 node_modules/
@@ -10,9 +13,10 @@ node_modules/
 # Optional npm cache directory
 .npm
 
-# Next.js build images
-.next
-out
+# Next.js build images and production builds
+.next/
+out/
+build/
 
 # Operating System Files
 .DS_Store
@@ -32,14 +36,33 @@ ehthumbs.db
 *~
 
 # Local Env Files
-.env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-.env.sample
+.env*
 !.env.example
 
 # OS-specific / Temporary
 tmp/
 temp/
+
+# TypeScript and Build Info
+*.tsbuildinfo
+next-env.d.ts
+
+# Vercel
+.vercel/
+
+# SSL Certificates
+*.pem
+
+# Yarn PnP
+.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# Test Coverage
+coverage/
+
+
