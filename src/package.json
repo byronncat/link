@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "client": "pnpm --dir client dev"
+    "client": "pnpm --dir client",
+    "desktop": "pnpm --dir desktop"
   }
 }

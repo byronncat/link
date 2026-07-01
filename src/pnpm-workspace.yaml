@@ -1,5 +1,6 @@
 packages:
   - client
+  - desktop
 allowBuilds:
   sharp: true
   unrs-resolver: true

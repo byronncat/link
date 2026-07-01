@@ -16,19 +16,31 @@ Install all the dependencies in the workspace:
 pnpm install
 ```
 
-### Running the Web Server
+### Running the Applications
 
-Start the development server for the client application:
+#### Web Client
+
+Start the development server for the web client application:
 
 ```bash
-pnpm client
+pnpm client dev
 ```
 
 Once started, the development server will be accessible at:
-* **Local url**: [http://localhost:3000](http://localhost:3000)
+
+- **Local url**: [http://localhost:3000](http://localhost:3000)
+
+#### Desktop App
+
+Start the Tauri desktop development application:
+
+```bash
+pnpm desktop tauri dev
+```
 
 ## Workspace Project Structure
 
-* `package.json` - Workspace configuration and main helper commands.
-* `pnpm-workspace.yaml` - Definition of workspace projects.
-* `client/` - The Next.js client web application codebase.
+- `package.json` - Workspace configuration and main helper commands.
+- `pnpm-workspace.yaml` - Definition of workspace projects.
+- `client/` - The Next.js client web application codebase.
+- `desktop/` - The Tauri desktop application codebase.
