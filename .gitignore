@@ -68,3 +68,24 @@ coverage/
 # Tauri / Cargo
 /src/desktop/src-tauri/target/
 /src/desktop/src-tauri/gen/schemas/
+
+# Mobile / Expo
+/src/mobile/.expo/
+/src/mobile/dist/
+/src/mobile/web-build/
+/src/mobile/expo-env.d.ts
+/src/mobile/.kotlin/
+/src/mobile/example/
+/src/mobile/ios/
+/src/mobile/android/
+
+# Metro
+.metro-health-check*
+
+# Mobile Native Cryptography / Provisioning
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision

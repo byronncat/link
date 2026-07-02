@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "client": "pnpm --dir client",
-    "desktop": "pnpm --dir desktop"
+    "desktop": "pnpm --dir desktop",
+    "mobile": "pnpm --dir mobile"
   }
 }
