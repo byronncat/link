@@ -4,7 +4,12 @@
 
 The application is a responsive, client-side offline-first Knowledge Base system.
 
-## Technology Stack
+Platforms:
+
+- Web: Next.js + Tailwind CSS
+- Desktop: Tauri
+- Mobile: React Native
+- Server: NestJS
 
 ## Architecture & Storage
 
