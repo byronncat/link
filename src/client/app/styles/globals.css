@@ -1,16 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  --background: red;
+  --background: oklch(100% 0 0);
+  --foreground: oklch(97.3% 0 0);
+  --divider: oklch(90.7% 0 0);
 }
 
 html.dark {
-  --background: blue;
+  --background: oklch(23.5% 0 0);
+  --foreground: oklch(26.9% 0 0);
+  --divider: oklch(33.3% 0 0);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-divider: var(--divider);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -19,4 +24,6 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  width: 100%;
+  height: 100%;
 }

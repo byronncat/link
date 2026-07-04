@@ -1,0 +1,20 @@
+import { useState } from "react";
+import Resize from "./resize";
+import { cn } from "@/libs/utils";
+
+export function LeftSidebar({ className }: { className?: string }) {
+  const [width, setWidth] = useState(240);
+
+  return (
+    <Resize side="left" width={width} setWidth={setWidth}>
+      <div
+        className={cn(
+          "bg-foreground text-background",
+          "h-full flex-none",
+          className,
+        )}
+        style={{ width }}
+      ></div>
+    </Resize>
+  );
+}
