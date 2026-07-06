@@ -9,7 +9,7 @@ export function RightSidebar({ className }: { className?: string }) {
     <Resize side="right" width={width} setWidth={setWidth}>
       <div
         className={cn(
-          "bg-foreground text-background",
+          "bg-sidebar text-sidebar-foreground",
           "h-full flex-none",
           className,
         )}

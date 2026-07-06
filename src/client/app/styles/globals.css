@@ -2,19 +2,31 @@
 
 :root {
   --background: oklch(100% 0 0);
-  --foreground: oklch(97.3% 0 0);
+  --foreground: oklch(26.4% 0 0);
+  --sidebar: oklch(97.3% 0 0);
+  --sidebar-foreground: oklch(60% 0 0);
+  --tooltip: oklch(21% 0 0);
+  --tooltip-foreground: oklch(90.7% 0 0);
   --divider: oklch(90.7% 0 0);
 }
 
 html.dark {
   --background: oklch(23.5% 0 0);
-  --foreground: oklch(26.9% 0 0);
+  --foreground: oklch(90.7% 0 0);
+  --sidebar: oklch(26.9% 0 0);
+  --sidebar-foreground: oklch(70% 0 0);
+  --tooltip: oklch(10.7% 0 0);
+  --tooltip-foreground: oklch(100% 0 0);
   --divider: oklch(33.3% 0 0);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-tooltip: var(--tooltip);
+  --color-tooltip-foreground: var(--tooltip-foreground);
   --color-divider: var(--divider);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
