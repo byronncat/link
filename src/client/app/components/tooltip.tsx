@@ -17,7 +17,7 @@ const arrowClassName: Record<TooltipSide, string> = {
   left: "left-full top-1/2 -translate-x-1/2 -translate-y-1/2",
 };
 
-export function Tooltip({
+export default function Tooltip({
   children,
   className,
   content,
@@ -35,12 +35,12 @@ export function Tooltip({
         aria-hidden="true"
         className={cn(
           "pointer-events-none absolute z-50",
-          "text-[12px] whitespace-nowrap leading-none",
+          "text-[12px] whitespace-nowrap leading-none font-[600]",
           "px-[8px] py-[6px] rounded-[4px]",
           "bg-tooltip text-tooltip-foreground",
           "opacity-0 shadow-sm",
           "transition-opacity duration-150 ease-in-out",
-          "group-hover/tooltip:opacity-100 group-focus-within/tooltip:opacity-100",
+          "group-hover/tooltip:opacity-100",
           sideClassName[side],
         )}
       >

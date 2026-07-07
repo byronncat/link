@@ -18,7 +18,7 @@ export default function Home() {
   return (
     <div className="h-full">
       <button
-        className="absolute top-0 z-10 right-0 p-2 text-red-500"
+        className="absolute top-1/2 z-10 right-1/2 p-2 text-red-500"
         onClick={handleThemeChange}
       >
         {themeColor}

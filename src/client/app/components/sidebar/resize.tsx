@@ -1,17 +1,23 @@
 import type { KeyboardEvent, PointerEvent as TPointerEvent } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { cn } from "@/libs/utils";
-
-const SIDEBAR_MIN_WIDTH = 160;
-const SIDEBAR_STEP = 16;
+import {
+  SIDEBAR_MIN_WIDTH,
+  SIDEBAR_COLLAPSE_THRESHOLD_OFFSET,
+  SIDEBAR_STEP,
+} from "./constant";
 
 export default function Resize({
   side,
+  disable,
+  onResizeBelowMin,
   width,
   setWidth,
   children,
 }: {
   side: "left" | "right";
+  disable?: boolean;
+  onResizeBelowMin?: () => void;
   width: number;
   setWidth: React.Dispatch<React.SetStateAction<number>>;
   children: React.ReactNode;
@@ -52,7 +58,15 @@ export default function Resize({
             ? moveEvent.clientX - startX
             : startX - moveEvent.clientX;
 
-        setWidth(clampSidebarWidth(width + delta, startMaxWidth));
+        const nextWidth = width + delta;
+
+        if (nextWidth < SIDEBAR_MIN_WIDTH - SIDEBAR_COLLAPSE_THRESHOLD_OFFSET) {
+          handlePointerUp();
+          onResizeBelowMin?.();
+          return;
+        }
+
+        setWidth(clampSidebarWidth(nextWidth, startMaxWidth));
       }
 
       function handlePointerUp() {
@@ -67,7 +81,7 @@ export default function Resize({
       window.addEventListener("pointerup", handlePointerUp);
       window.addEventListener("pointercancel", handlePointerUp);
     },
-    [side, width, setWidth],
+    [side, width, setWidth, onResizeBelowMin],
   );
 
   const handleResizeKeyDown = useCallback(
@@ -86,6 +100,8 @@ export default function Resize({
     },
     [side, setWidth],
   );
+
+  if (disable) return <>{children}</>;
 
   if (side === "left")
     return (
